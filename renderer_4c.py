@@ -52,12 +52,10 @@ class NAMS_renderer(nn.Module):
         
         if self.xyz_trainable:
             self.position_mps   = nn.Parameter(torch.tensor(self.multipoles_init_spherical()).float(), requires_grad=True)
-            self.position_walls = nn.Parameter(, requires_grad=True)
+        
         else:
             self.position_mps = nn.Parameter(torch.tensor(self.multipoles_init_spherical()).float(), requires_grad=False)
 
-    def imagesource_mirror(self, pos_spk):
-        
 
 
     def forward(self, pos_rcv, pos_spk):
@@ -176,14 +174,7 @@ class NAMS_renderer(nn.Module):
         else:
             self.position_mps = nn.Parameter(torch.zeros(multipoles_count, 3).float(), requires_grad=False)
 
-    def wall_init_spherical(self):
-        center = self.spk_pos.detach().numpy()
-        max_radius = self.early * self.c / 2 # 대충 1차 반사 벽이 존재할 수 있는 거리: 0.06초 이내에 벽 찍고 왕복이 가능해야 하므로
-        candidate_walls_array = np.full(1, self.candidate_walls)
-        sphere_points = fibonacci_sphere_sampling(candidate_walls_array, max_radius)
-        sphere_points = transform.Rotation.random().apply(sphere_points) # 벽의 위치와 노말벡터, 총 2가지의 현실 데이터를 시뮬레이션해야 함
-        sphere_points = sphere_points + center
-        
+
         
 
     def multipoles_init_spherical(self):
